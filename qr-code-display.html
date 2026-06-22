@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2FA QR Code</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f5f5f5;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .qr-code {
+            margin: 20px 0;
+            border: 2px solid #ddd;
+            padding: 10px;
+            background: white;
+        }
+        .qr-code img {
+            max-width: 300px;
+            height: auto;
+        }
+        .instructions {
+            max-width: 400px;
+            text-align: left;
+            margin-top: 20px;
+        }
+        .instructions ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .instructions li {
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+        .debug {
+            background: #f0f0f0;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Two-Factor Authentication Setup</h1>
+        <p><strong>Scan this QR code with Google Authenticator:</strong></p>
+        
+        <div class="qr-code">
+            <img src="data:image/png;base64,o4UZkqTlSmipOKE5WpYlJ5o2JSmVSmikllqphU3qiYVKaKLx7WWtc8rLWueVhrXfPDL6v4kyreUJkqJpWp4kTlRGWqmCreqDhRmSomlaniT6qYVE5UTiomlUnlNz2sta55WGtd87DWusb+wQcqf1LFpHJSMam8UXGiclLxhcpUMalMFV+onFS8oTJVTCo3VfxND2utax7WWtc8rLWusX+w1rriYa11zcNa65qHtdY1D2utax7WWtc8rLWueVhrXfOw1rrmYa11zcNa65qHtdY1D2utax7WWtc8rLWueVhrXfN/2quR552+y7oAAAAASUVORK5CYII=" alt="QR Code for 2FA Setup" onload="console.log('Image loaded successfully')" onerror="console.log('Image failed to load')" />
+        </div>
+        
+        <div class="debug">
+            <strong>Debug Info:</strong><br>
+            - If you see a broken image icon, the QR code data might be corrupted<br>
+            - Try refreshing the page or opening in a different browser<br>
+            - Check browser console (F12) for any errors
+        </div>
+        
+        <div class="instructions">
+            <h3>📱 Setup Instructions:</h3>
+            <ol>
+                <li><strong>Install Google Authenticator</strong> on your phone (iOS App Store or Google Play Store)</li>
+                <li><strong>Open Google Authenticator</strong> and tap the "+" button</li>
+                <li><strong>Choose "Scan QR Code"</strong> and point your camera at the QR code above</li>
+                <li><strong>Enter the 6-digit code</strong> from Google Authenticator when logging in</li>
+            </ol>
+            
+            <p><strong>Note:</strong> After scanning, you'll see a 6-digit code that changes every 30 seconds. Use this code when prompted during login.</p>
+        </div>
+        
+        <div class="instructions">
+            <h3>🔑 Backup Codes (Save These Securely):</h3>
+            <p>If you can't scan the QR code, you can also use these backup codes:</p>
+            <ul>
+                <li>87BA33BDE4E37602</li>
+                <li>1CAE24B6E9A70BAD</li>
+                <li>998B68DF830ECB22</li>
+                <li>608316578B2CCA3C</li>
+                <li>4D92CCA6F7883ABD</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        // Check if image loaded
+        window.onload = function() {
+            const img = document.querySelector('img');
+            if (img.complete) {
+                console.log('Image loaded successfully');
+            } else {
+                console.log('Image failed to load');
+            }
+        };
+    </script>
+</body>
+</html> 
